@@ -22,8 +22,12 @@ app.get("/", (req, res) => {
 
 //import routes
 import healthCheckRouter from "./routes/healthCheck.routes.js"
+import authRouter from "./routes/auth.routes.js"
 
 app.use("/api/v1/healthcheck",healthCheckRouter)
+app.use("/api/v1/auth",authRouter)
+
+
 
 app.get("/instagram", (req, res) => {
     res.send("This is a instagram page")

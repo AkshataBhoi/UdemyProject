@@ -4,8 +4,8 @@ class ApiError extends Error {
         this.statusCode = statusCode
         this.data = null
         this.message = message
-        this.succes = false
-        this.errors = errors
+        this.success = false
+        this.errors = error
         if (stack) {
             this.stack = stack
         } else {
@@ -14,4 +14,4 @@ class ApiError extends Error {
     }
 }
 
-export default ApiError
+export {ApiError}

@@ -41,10 +41,10 @@ const userSchema = new Schema({
         default: false
     },
     refreshToken: {
-        type: String
+        type: String,
     },
     forgotPasswordToken: {
-        type: Sting
+        type: String,
     },
     forgotPasswordExpiry: {
         type: Date
@@ -60,55 +60,55 @@ const userSchema = new Schema({
 )
 
 
-userSchema.pre("save", async function(next){
-    if(!this.isModified("password")) return next()
-    this.password = await bcrypt.hash(this.password,10)
-    next()
-})
+userSchema.pre("save", async function () {
+    if (!this.isModified("password")) return;
 
-userSchema.methods.isPasswordCorrect = async function(password){
-    return await bcrypt.compare(passsword,this.password)
+    this.password = await bcrypt.hash(this.password, 10);
+});
+
+userSchema.methods.isPasswordCorrect = async function (password) {
+    return await bcrypt.compare(passsword, this.password)
 }
 
-userSchema.methods.generateAccessToken = function(){
+userSchema.methods.generateAccessToken = function () {
     jwt.sign(
         // PAYLOAD
         {
-            _id:this._id,
-            email:this.email,
-            username:this.username
+            _id: this._id,
+            email: this.email,
+            username: this.username
         },
         // ACCESS TOKEN FOR ENCRYPTING  --> SECRET
         process.env.ACCESS_TOKEN_SECRET,
         // EXPIRY TIME FOR EXPIRATION 
-        {expiresIn:process.env.ACCESS_TOKEN_EXPIRY}
+        { expiresIn: process.env.ACCESS_TOKEN_EXPIRY }
     )
 }
 
-userSchema.methodsgenerateeRefreshToken =function(){
+userSchema.methods.generateRefreshToken = function () {
     jwt.sign(
         {
-            _id:this._id,
+            _id: this._id,
             // email:this.email,
             // username:this.username
         },
         process.env.REFRESH_TOKEN_SECRET,
 
-        {expiresIn:process.env.REFRESH_TOKEN_EXPIRY}
+        { expiresIn: process.env.REFRESH_TOKEN_EXPIRY }
     )
 }
 
-userSchema.methods.genreateTemporaryTokens = function(){
+userSchema.methods.generateTemporaryTokens = function () {
     const unHashedTokens = crypto.randomBytes(10).toString("hex")
 
     const hashedTokens = crypto
-                        .createHash("sha256")
-                        .update(unHashedTokens)
-                        .digest("hex")
+        .createHash("sha256")
+        .update(unHashedTokens)
+        .digest("hex")
 
-    const tokenExpiry = Date.now() + (20*60*1000) //20 mins
-    return { unHashedTokens,hashedTokens, tokenExpiry}
-    
+    const tokenExpiry = Date.now() + (20 * 60 * 1000) //20 mins
+    return { unHashedTokens, hashedTokens, tokenExpiry }
+
 }
 
 export const User = mongoose.model("User", userSchema)

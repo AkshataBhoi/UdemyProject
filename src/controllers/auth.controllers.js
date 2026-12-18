@@ -1,9 +1,9 @@
-import { User } from "../models/user-models.js"
+import { User } from "../models/users.models.js"
 import { ApiResponse } from "../utils/api-response.js"
 import { ApiError } from "../utils/api-error.js"
 import { asyncHandler } from "../utils/async-handler.js"
 import { emailVerificationMailContent, sendEmail } from "../utils/mail.js"
-import { createRef } from "react"
+// import { createRef } from "react"
 
 
 const generateAccessAndRefreshTokens = async (userId) => {
@@ -35,13 +35,13 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(409, "User with email or username already exists", [])
     }
 
-    const user = User.create({ email, password, username, isEmailVerified: false })
+    const user = await User.create({ email, password, username, isEmailVerified: false })
     // User-> mongodb variable
     // user for accessing custom functions
 
-    const { unHashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
+    const { unHashedToken, hashedToken, tokenExpiry } = user.generateTemporaryTokens();
 
-    user.emailVErificationToken = hashedToken
+    user.emailVerificationToken = hashedToken
     user.emailVerificationExpiry = tokenExpiry
 
     await user.save({ validateBeforeSave: false })
@@ -51,7 +51,7 @@ const registerUser = asyncHandler(async (req, res) => {
             email: user?.email,
             subject: "Please verify your email",
             mailgenContent: emailVerificationMailContent(user.username,
-                `${req.protocol}://${req.get("host")}/api/v1/users/verfy-email/${unhashedToken}`
+                `${req.protocol}://${req.get("host")}/api/v1/users/verfy-email/${unHashedToken}`
             ),
         })
 
@@ -64,7 +64,7 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(500, "Something Went Wrong while registering User")
     }
 
-    return res.stats(201)
+    return res.status(201)
         .json(
             new ApiResponse(
                 200,
