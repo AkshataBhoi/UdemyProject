@@ -53,7 +53,7 @@ const userSchema = new Schema({
     emailVerificationToken: {
         type: String
     },
-    emailVErificationExpiry: {
+    emailVerificationExpiry: {
         type: Date
     }
 },
@@ -72,7 +72,7 @@ userSchema.methods.isPasswordCorrect = async function (password) {
 }
 
 userSchema.methods.generateAccessToken = function () {
-    jwt.sign(
+    return jwt.sign(
         // PAYLOAD
         {
             _id: this._id,
@@ -87,7 +87,7 @@ userSchema.methods.generateAccessToken = function () {
 }
 
 userSchema.methods.generateRefreshToken = function () {
-    jwt.sign(
+    return jwt.sign(
         {
             _id: this._id,
             // email:this.email,

@@ -27,7 +27,7 @@ const UserRegisterValidator = () => {
     ]
 }
 
-const userLoginValidator = ()=>{
+const userLoginValidator = () => {
     return [
         body("email")
             .optional()
@@ -39,7 +39,37 @@ const userLoginValidator = ()=>{
     ]
 }
 
+const userChangeCurrentPasswordValidator = () => {
+    return [
+        body("oldPassword").notEmpty().withMessage("Old Password is required"),
+
+        body("newPassword").notEmpty().withMessage("new Password is required")
+    ]
+}
+
+const userForgotPasswordValidator = () => {
+    return [
+        body("email")
+            .notEmpty()
+            .withMessage("email is required")
+            .isEmail()
+            .withMessage("Email is invalid")
+    ]
+}
+
+
+const userResetForgotPasswordValidator = () => {
+    return [
+        body("newPassword")
+            .notEmpty()
+            .withMessage("email is required")
+    ]
+}
+
 export {
     UserRegisterValidator,
-    userLoginValidator
+    userLoginValidator,
+    userChangeCurrentPasswordValidator,
+    userForgotPasswordValidator,
+    userResetForgotPasswordValidator
 }
