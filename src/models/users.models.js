@@ -109,6 +109,7 @@ userSchema.methods.generateTemporaryTokens = function () {
 
     const tokenExpiry = Date.now() + (20 * 60 * 1000) //20 mins
     return { unHashedTokens, hashedTokens, tokenExpiry }
+    
 
 }
 

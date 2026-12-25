@@ -4,6 +4,7 @@ import { ApiError } from "../utils/api-error.js"
 import { asyncHandler } from "../utils/async-handler.js"
 import { emailVerificationMailContent, forgotPasswordMailgenContent, sendEmail } from "../utils/mail.js"
 import jwt from "jsonwebtoken"
+import crypto from "crypto"
 
 
 const generateAccessAndRefreshTokens = async (userId) => {
@@ -157,7 +158,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 const getCurrentUser = asyncHandler(async (req, res) => {
     return res.status(200)
         .json(
-            new Response(
+            new ApiResponse(
                 200,
                 req.user,
                 "Current User Fetched successfully"

@@ -1,12 +1,11 @@
 import { Router } from "express";
-import { changeCurrentPassword, forgotPasswordRequest, getCurrentUser, refreshAccessToken, registerUser, resendEmailVerification, verifyEmail } from "../controllers/auth.controllers.js"
+import { changeCurrentPassword, forgotPasswordRequest, getCurrentUser, refreshAccessToken, registerUser, resendEmailVerification, resetForgotPassword, verifyEmail } from "../controllers/auth.controllers.js"
 
 import { validate } from "../middlewares/validator.middlewares.js";
 import { userChangeCurrentPasswordValidator, userForgotPasswordValidator, userLoginValidator, UserRegisterValidator, userResetForgotPasswordValidator } from "../validators/index.js";
-
-import { login } from "../controllers/auth.controllers.js";
 import { verifyJWT } from "../middlewares/auth.middlewares.js";
 import { logoutUser } from "../controllers/auth.controllers.js";
+import { login } from "../controllers/auth.controllers.js";
 
 const router = Router()
 
@@ -16,7 +15,7 @@ router.route("/login").post(userLoginValidator(), validate, login)
 router.route("/verify-email/:verificationToken").get(verifyEmail)
 router.route("/refresh-token").get(refreshAccessToken)
 router.route("/forgot-password").post(userForgotPasswordValidator(), validate, forgotPasswordRequest)
-router.route("/reset-password/:resetToken").post(userResetForgotPasswordValidator(), validate, forgotPasswordRequest)
+router.route("/reset-password/:resetToken").post(userResetForgotPasswordValidator(), validate, resetForgotPassword)
 
 
 //secure routes
